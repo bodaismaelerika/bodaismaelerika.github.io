@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ismael y Erika · 1 de mayo de 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,400&family=Karla:wght@400;600&family=Sacramento&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FCF5ED; --bg2:#F3E9D7; --ink:#3B3A26; --muted:#6F6A52;
+  --wine:#6B6C45; --rust:#8B3A3A; --ochre:#C8963E; --moss:#6B6C45; --blue:#6C8FB5;
+  --line:#E2D6BE; --card:#FFFBF4;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.7 Karla,system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:300;line-height:1.1;margin:0}
+section{padding:5rem 1.5rem;max-width:760px;margin:0 auto}
+h2{font-size:clamp(2rem,6vw,2.8rem);color:var(--wine);margin-bottom:1.5rem}
+h2::after{content:"";display:block;width:56px;height:2px;background:var(--ochre);margin-top:.8rem}
+.count h2::after{margin-inline:auto}
+p{margin:0 0 1rem;max-width:62ch}
+a{color:var(--rust)}
+:focus-visible{outline:3px solid var(--ochre);outline-offset:3px}
+
+/* Hero (portada = ilustración) */
+.hero{background:transparent;color:#3B3A26;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:2.5rem 1rem 3rem;position:relative}
+.hero .cover{width:min(100%,980px);height:auto;display:block;margin:0 auto}
+.hero .hola{font:600 .8rem/1 Karla,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#C8963E;margin:0 0 1rem}
+.hero .hola b{display:block;font:400 clamp(2.2rem,8vw,3.2rem)/1.1 Sacramento,cursive;letter-spacing:0;text-transform:none;color:#6B6C45;margin-top:.4rem}
+.hero .lead{font:400 clamp(1.8rem,6vw,2.6rem)/1.15 Sacramento,cursive;color:#6B6C45;margin:1rem 0 0;max-width:none}
+.hero .where{font:600 .85rem/1.4 Karla,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#6F6A52;margin:.6rem 0 0}
+.hero .cue{margin-top:1.4rem;color:#C8963E;font-size:1.6rem;line-height:1;animation:bob 2s ease-in-out infinite}
+.hero .cover,.hero .lead,.hero .where{animation:rise 1s ease both}
+.hero .lead{animation-delay:.3s}.hero .where{animation-delay:.5s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes bob{50%{transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.hero *{animation:none!important}html{scroll-behavior:auto}}
+
+/* Countdown */
+.count{background:var(--bg2);max-width:none;text-align:center}
+.count h2{margin-bottom:2rem}
+.cd{display:flex;justify-content:center;gap:clamp(.8rem,4vw,2.5rem);flex-wrap:wrap}
+.cd div{min-width:4.2rem}
+.cd b{display:block;font:300 clamp(2.6rem,10vw,4.6rem)/1 Fraunces,Georgia,serif;color:var(--rust);font-variant-numeric:tabular-nums}
+.cd span{font-size:.95rem;color:var(--muted)}
+#cdmsg{font-family:Sacramento,cursive;font-size:2.6rem;color:var(--rust)}
+
+/* Historia */
+.story blockquote{margin:2rem 0 0;padding-left:1.2rem;border-left:3px solid var(--ochre);font:400 1.9rem/1.3 Sacramento,cursive;color:var(--rust)}
+
+/* Mapa */
+.place{background:var(--bg2);max-width:none}
+.place .in{max-width:760px;margin:0 auto}
+.map{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--card);aspect-ratio:16/10;margin:1.5rem 0}
+.map iframe{width:100%;height:100%;border:0;display:block}
+.btn{display:inline-block;background:var(--rust);color:#fff;border:0;padding:.85rem 1.6rem;border-radius:4px;font:600 1rem Karla,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#6F2B2B}
+.btn.ghost{background:#6B6C45;color:#fff!important;border:0}
+.btn.ghost:hover{background:#55562F}
+
+/* Programa */
+.prog{list-style:none;margin:1.5rem 0 0;padding:0;border-left:2px solid var(--ochre)}
+.prog li{position:relative;padding:0 0 1.6rem 1.6rem;margin:0}
+.prog li:last-child{padding-bottom:0}
+.prog li::before{content:"";position:absolute;left:-7px;top:.55rem;width:12px;height:12px;border-radius:50%;background:var(--rust);border:2px solid var(--bg)}
+.prog time{display:block;font:300 1.7rem/1.1 Fraunces,Georgia,serif;color:var(--rust)}
+.prog h3{font-size:1.35rem;color:var(--wine);margin:.15rem 0 .2rem}
+.prog p{margin:0;color:var(--muted)}
+.prog li.day{padding-bottom:1rem}
+.prog li.day::before{background:var(--ochre)}
+.prog li.day h3{font:600 .9rem/1.2 Karla,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--moss);margin:.1rem 0 0}
+.bus-note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ochre);border-radius:6px;padding:1rem 1.2rem;margin-top:2rem}
+.bus-note p{margin:0}
+
+/* Alojamiento */
+.stay-list{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-top:1.5rem}
+.stay-card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:6px;padding:1.3rem 1.2rem}
+.stay-card h3{font-size:1.5rem;color:var(--wine);margin-bottom:.2rem}
+.stay-card .town{color:var(--muted);margin:0 0 .8rem}
+.stay-card a{font-weight:600}
+
+/* RSVP */
+form{display:grid;gap:1.3rem;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:clamp(1.2rem,4vw,2rem)}
+label,legend{font-weight:600;display:block;margin-bottom:.35rem}
+input[type=text],input[type=number],textarea{width:100%;padding:.75rem .9rem;border:1.5px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit}
+fieldset{border:0;padding:0;margin:0}
+.opts{display:flex;gap:.8rem;flex-wrap:wrap}
+.opts label{display:flex;align-items:center;gap:.5rem;font-weight:400;border:1.5px solid var(--line);border-radius:4px;padding:.7rem 1rem;cursor:pointer;margin:0;flex:1 1 12rem}
+.opts input{accent-color:var(--wine)}
+.opts label:has(input:checked){border-color:var(--wine);background:var(--bg2)}
+.hint{font-size:.9rem;color:var(--muted);margin:0}
+#thanks{display:none;text-align:center;padding:2rem 1rem}
+#thanks h3{font-size:2rem;color:var(--wine);margin-bottom:.6rem}
+#fallback{display:none}
+#fallback textarea{min-height:7rem}
+footer{text-align:center;padding:3rem 1rem 4rem;color:var(--wine);font-family:Sacramento,cursive;font-size:2.2rem}
+
+/* ===== Estilo ilustración: trazo a mano, cremas, oliva, vino, trigo y azul ===== */
+:root{--sk:12px 6px 14px 5px/6px 14px 5px 12px;--sk2:18px 7px 20px 6px/7px 20px 6px 18px;--olive-line:#6B6C45}
+html,body{background:#FCF5ED}
+.count,.place{background:transparent}
+.opts label:has(input:checked){background:#FCF5ED}
+section+section::before,.hero+section::before{content:"";display:block;height:46px;max-width:760px;margin:-2.4rem auto 2.2rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='46' viewBox='0 0 900 46'%3E%3Cg fill='none' stroke='%238A8A62' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 36 C60 12 120 12 190 30 S330 38 400 22 S560 6 640 24 S800 40 900 20'/%3E%3Cg%3E%3Ccircle cx='210' cy='20' r='5'/%3E%3Ccircle cx='222' cy='18' r='5'/%3E%3Ccircle cx='233' cy='21' r='4'/%3E%3Cpath d='M221 24 V32'/%3E%3C/g%3E%3Cg%3E%3Ccircle cx='690' cy='17' r='5'/%3E%3Ccircle cx='702' cy='15' r='5'/%3E%3Cpath d='M697 21 V30'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;opacity:.55}
+.hero+section::before{margin-top:-3rem}
+h2::after{width:84px;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='12' viewBox='0 0 84 12'%3E%3Cpath d='M2 6 Q12 -1 22 6 T42 6 T62 6 T82 6' fill='none' stroke='%23C8963E' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") left center/contain no-repeat;margin-top:.7rem}
+.count h2::after{margin-inline:auto;background-position:center}
+/* tarjetas, formulario y marcos con bordes dibujados */
+.stay-card,form,.bus-note,.map{background:var(--card);border:1.6px solid var(--olive-line);border-radius:var(--sk2);box-shadow:none}
+.stay-card{border-top-width:1.6px;border-top-color:var(--olive-line);position:relative}
+.stay-card::after{content:"";position:absolute;left:1.2rem;top:-1.6px;width:46px;height:3px;background:var(--blue);border-radius:3px}
+.stay-card h3{color:var(--rust)}
+.map{padding:6px}
+.map a,.map img{border-radius:12px 5px 14px 4px/5px 14px 4px 12px}
+.opts label,input[type=text],input[type=number],textarea{border:1.5px solid var(--olive-line);border-radius:var(--sk);background:var(--card)}
+.opts label:has(input:checked){border-color:var(--rust);background:var(--bg2);box-shadow:inset 0 0 0 1px var(--rust)}
+.opts input{accent-color:var(--rust)}
+.btn{border-radius:var(--sk);border:1.6px solid transparent;letter-spacing:.02em}
+.btn.ghost{border-color:var(--olive-line)}
+/* cuenta atrás */
+.cd div{border:1.5px solid var(--olive-line);border-radius:var(--sk2);padding:1rem .6rem .7rem;min-width:5rem;background:var(--card)}
+.cd b{color:var(--rust)}
+/* programa: línea de puntos como el trazo del dibujo */
+.prog{border-left:2px dashed var(--olive-line)}
+.prog li::before{background:var(--bg);border:2px solid var(--rust);left:-8px}
+.prog li.day::before{background:var(--ochre);border-color:var(--ochre)}
+.prog time{color:var(--rust)}
+.prog li.day h3{color:var(--ochre)}
+.hero .cover{filter:none}
+.hero .cue{color:var(--ochre)}
+
+/* radios: círculo vacío con interior blanco; al elegir, punto rojo vino */
+.opts input[type=radio]{-webkit-appearance:none;appearance:none;flex:none;width:16px;height:16px;margin:0;border:1.5px solid var(--olive-line);border-radius:50%;background:#fff;display:inline-block;cursor:pointer;vertical-align:middle}
+.opts input[type=radio]:checked{border-color:var(--rust);background:radial-gradient(circle,var(--rust) 0 42%,#fff 46%)}
+.opts input[type=radio]:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+.p{display:none}
+.pl .p{display:inline}
+.pl .s{display:none}
+.tbc{display:inline-block;margin-left:.6rem;vertical-align:middle;font:600 .68rem/1 Karla,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ochre);border:1.3px dashed var(--ochre);border-radius:var(--sk);padding:.35rem .55rem}
+.hero .lead .ln{display:block}
+/* título del programa */
+#programa h2{text-align:center;font-size:clamp(2.3rem,9vw,3.4rem);line-height:1.1;margin-bottom:.4rem}
+#programa h2::after{margin-inline:auto;background-position:center}
+#programa .sub{text-align:center;font:400 clamp(2.4rem,9vw,3.2rem)/1.1 Sacramento,cursive;color:var(--rust);margin:.6rem 0 1.4rem}
+/* móvil: más compacto */
+@media (max-width:600px){
+  section{padding:2.6rem 1.15rem}
+  section+section::before,.hero+section::before{height:30px;margin:-1.5rem auto 1.2rem}
+  .hero+section::before{margin-top:-2rem}
+  h2{margin-bottom:.9rem}
+  p{margin-bottom:.8rem}
+  .count h2{margin-bottom:1.2rem}
+  .cd div{padding:.7rem .4rem .5rem;min-width:4.2rem}
+  #cdmsg{font-size:2.1rem}
+  .story blockquote{margin-top:1.2rem;font-size:1.6rem}
+  .prog{margin-top:1rem}
+  .prog li{padding-bottom:.9rem}
+  .prog time{font-size:1.4rem}
+  .prog h3{font-size:1.15rem}
+  .prog li.day{padding-bottom:.6rem}
+  .stay-list{gap:.6rem;margin-top:1rem}
+  .stay-card{padding:.85rem 1rem}
+  .stay-card h3{font-size:1.2rem}
+  .stay-card .town{margin-bottom:.4rem}
+  .stay-card p:last-child{margin-bottom:0}
+  #alojamiento .stay-list{grid-template-columns:1fr 1fr}
+  #alojamiento .stay-card:first-child{grid-column:1/-1}
+  #alojamiento .stay-card h3{font-size:1.1rem}
+  form{gap:1rem;padding:1rem}
+  footer{padding:2rem 1rem 3rem}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <p class="hola" id="hola" hidden>Hola<b id="holaNombre"></b></p>
+  <img class="cover" src="portada.jpg" alt="Ilustración de una mesa larga en el campo, con montañas y un pueblo al fondo. Erika y Ismael, 1 de mayo de 2027">
+  <p class="lead"><span class="ln">Nos casamos</span><span class="ln" id="lead">y queremos que lo celebres con nosotros</span></p>
+  <div class="cue" aria-hidden="true">&#8964;</div>
+</header>
+
+
+<section class="count" id="cuenta">
+  <h2>Falta muy poco</h2>
+  <div class="cd" id="cd" role="timer" aria-live="off">
+    <div><b id="d">0</b><span>días</span></div>
+    <div><b id="h">0</b><span>horas</span></div>
+    <div><b id="m">0</b><span>minutos</span></div>
+    <div><b id="s">0</b><span>segundos</span></div>
+  </div>
+  <p id="cdmsg" hidden>¡Hoy nos casamos!</p>
+</section>
+
+<section class="story" id="mensaje">
+  <h2>La vida son estos momentos</h2>
+  <p>Momentos para juntarnos sin mirar el reloj, alargar las sobremesas, brindar por cualquier cosa y disfrutar de los nuestros.</p>
+  <p>Y no se nos ocurre mejor forma de celebrar que nos casamos que alrededor de una mesa compartiendo risas, conversaciones, recuerdos y seguir creando momentos juntos.</p>
+  <p>Porque al final, lo que hace especiales esos momentos es poder compartirlos.</p>
+  <p>¡Nos vemos el 1 de mayo!</p>
+  <blockquote>Con todo nuestro cariño,<br>Erika e Ismael</blockquote>
+</section>
+
+<section class="place" id="lugar">
+  <div class="in">
+    <h2>Dónde será</h2>
+    <p><strong>El Plati</strong><br>Villarcayo, Burgos<br>Sábado, 1 de mayo de 2027</p>
+    <div class="map">
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=El+Plati+Villarcayo" target="_blank" rel="noopener" style="display:block;height:100%"><img src="plati.jpg" alt="Terraza y jardín de El Plati, Villarcayo" style="width:100%;height:100%;object-fit:cover;display:block"></a>
+    </div>
+    <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=El+Plati+Villarcayo">Abrir en Google Maps</a>
+  </div>
+</section>
+
+<section id="programa">
+  <h2>Nuestro día, con vosotros</h2>
+  <p class="sub">Mucho que celebrar</p>
+  <ol class="prog">
+    <li class="day"><h3>Viernes, 30 de abril de 2027</h3></li>
+    <li>
+      <h3>El Sí, quiero</h3>
+      <p>Firma en el registro civil de Bilbao. Si os apetece acompañarnos, seréis bienvenidos.</p>
+    </li>
+    <li class="day"><h3>Sábado, 1 de mayo de 2027</h3></li>
+    <li>
+      <time>12:30*</time>
+      <h3>Salida de autobús desde Nofuentes</h3>
+    </li>
+    <li>
+      <time>13:30</time>
+      <h3>Recepción de los recién casados</h3>
+      <p>¡Que empiece la celebración!</p>
+    </li>
+    <li>
+      <time>16:00</time>
+      <h3>A la mesa</h3>
+      <p>Buena comida y mejor compañía.</p>
+    </li>
+    <li>
+      <h3>Hasta que el cuerpo aguante</h3>
+      <p>Sobremesa, música y buen ambiente.</p>
+    </li>
+    <li>
+      <time>23:00* y 02:30*</time>
+      <h3>Autobuses de regreso a Nofuentes</h3>
+    </li>
+  </ol>
+  <p class="hint" style="margin-top:1.2rem">*Horarios de autobuses pendientes de confirmar.</p>
+</section>
+
+<section id="dresscode">
+  <h2>Dress code</h2>
+  <p>Elegancia, cada uno “a su manera”</p>
+  <div class="stay-list">
+    <div class="stay-card">
+      <h3>Sin etiqueta</h3>
+      <p>Una ocasión para lucir vuestras mejores galas, sin necesidad de traje ni corbata.</p>
+    </div>
+    <div class="stay-card">
+      <h3>A todo color</h3>
+      <p>El blanco nos lo reservamos. Los colores de primavera son más que bienvenidos.</p>
+    </div>
+    <div class="stay-card">
+      <h3>Aviso para tacones</h3>
+      <p>Si el tiempo nos acompaña, estaremos la mayor parte del día en el jardín.</p>
+    </div>
+  </div>
+</section>
+
+<section id="alojamiento">
+  <h2>Dónde dormir</h2>
+  <p>Si quieres quedarte a dormir y no tener que conducir de noche, estas son algunas opciones cerca de la celebración.</p>
+  <div class="stay-list">
+    <div class="stay-card">
+      <h3>El Plati</h3>
+      <p class="town">Villarcayo</p>
+      <p>Puedes alojarte en el mismo sitio de la celebración.</p>
+      <p><span class="s">Si te interesa alojarte aquí, avisa a los novios y nos encargamos de gestionarlo.</span><span class="p">Si os interesa alojaros aquí, avisad a los novios y nos encargamos de gestionarlo.</span></p>
+      <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=El+Plati+Villarcayo">Ver en Google Maps</a>
+    </div>
+    <div class="stay-card">
+      <h3>Chez Pitu</h3>
+      <p class="town">Nofuentes</p>
+      <p>Casa rural.</p>
+      <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Chez+Pitu+Nofuentes">Ver en Google Maps</a>
+    </div>
+    <div class="stay-card">
+      <h3>El Rincón de Iñaki</h3>
+      <p class="town">Mijangos</p>
+      <p>Casa rural.</p>
+      <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=El+Rinc%C3%B3n+de+I%C3%B1aki+Mijangos">Ver en Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<section id="rsvp">
+  <h2><span class="s">¿Contamos contigo?</span><span class="p">¿Contamos con vosotros?</span></h2>
+  <p><span class="s">Nos hará mucha ilusión saber que vienes.<br>Dinos si podrás acompañarnos antes del 15 de marzo.</span><span class="p">Nos hará mucha ilusión saber que venís.<br>Decidnos si podréis acompañarnos antes del 15 de marzo.</span></p>
+  <form id="f" novalidate>
+    <div>
+      <label for="nombre"><span class="s">Tu nombre y apellidos</span><span class="p">¿Quiénes venís?</span></label>
+      <p class="hint" style="margin-bottom:.5rem"><span class="s">Si vienes con más personas, añade también sus nombres, incluidos niños (indica su edad).</span><span class="p">Nombre de las personas que asistiréis, incluidos niños (especificad la edad).</span></p>
+      <textarea id="nombre" name="nombre" rows="2" autocomplete="name" required></textarea>
+    </div>
+    <fieldset>
+      <legend><span class="s">¿Nos acompañas?</span><span class="p">¿Nos acompañáis?</span></legend>
+      <div class="opts">
+        <label><input type="radio" name="asiste" value="si"> ¡Por supuesto!</label>
+        <label><input type="radio" name="asiste" value="no"> <span class="s">No podré acudir</span><span class="p">No podremos acudir</span></label>
+      </div>
+    </fieldset>
+    <div id="extra" style="display:none;gap:1.3rem">
+      <div>
+        <label for="n"><span class="s">Número de personas (contándote a ti)</span><span class="p">Número de personas (contándoos a vosotros)</span></label>
+        <input type="number" id="n" min="1" max="10" value="1">
+      </div>
+      <div>
+        <label for="menu">Alergias, intolerancias o necesidades alimentarias</label>
+        <p class="hint" style="margin-bottom:.5rem"><span class="s">Indícanos de quién es cada una.</span><span class="p">Indicadnos de quién es cada una.</span></p>
+        <input type="text" id="menu" placeholder="Ninguna">
+      </div>
+      <fieldset>
+        <legend><span class="s">¿Necesitarás autobús?</span><span class="p">¿Necesitaréis autobús?</span></legend>
+        <p class="hint" style="margin-bottom:.6rem">Ida y vuelta en Nofuentes (horario pendiente de confirmar).</p>
+        <div class="opts">
+          <label><input type="radio" name="bus" value="si"> <span class="s">Sí, lo necesito</span><span class="p">Sí, lo necesitaremos</span></label>
+          <label><input type="radio" name="bus" value="no"> <span class="s">No, iré por mi cuenta</span><span class="p">No, iremos por nuestra cuenta</span></label>
+        </div>
+      </fieldset>
+      <div>
+        <label for="bebida">¿Qué bebida no puede faltar en la fiesta? <span style="font-weight:400">(opcional)</span></label>
+        <input type="text" id="bebida" placeholder="Ej.: ginebra con tónica, cerveza, sin alcohol…">
+      </div>
+      <div>
+        <label for="cancion">Una canción que tiene que sonar: <span style="font-weight:400">(opcional)</span></label>
+        <input type="text" id="cancion">
+      </div>
+    </div>
+    <div>
+      <label for="msg">Mensaje para los novios (opcional)</label>
+      <textarea id="msg" rows="3"></textarea>
+    </div>
+    <p class="hint" id="err" role="alert" style="color:var(--rust)" hidden>Escribe tu nombre para poder enviar la respuesta.</p>
+    <button class="btn" type="submit" id="send">Enviar respuesta a los novios</button>
+  </form>
+
+  <div id="thanks" role="status">
+    <h3>¡Gracias!</h3>
+    <p style="margin-inline:auto" id="thanksTxt">Hemos recibido tu respuesta.</p>
+  </div>
+
+  <div id="fallback">
+    <h3 style="font-size:2rem;color:var(--wine);margin-bottom:.6rem">No hemos podido enviarla</h3>
+    <p><span class="s">Parece que no hay conexión. Pulsa el botón para mandarla por correo a los novios.</span><span class="p">Parece que no hay conexión. Pulsad el botón para mandarla por correo a los novios.</span></p>
+    <p style="margin:1rem 0"><a class="btn" id="mailto" href="#">Abrir el correo para enviar a los novios</a></p>
+    <p class="hint"><span class="s">¿Sin correo en este dispositivo? Copia el texto y envíalo a bodaismaelerika@gmail.com.</span><span class="p">¿Sin correo en este dispositivo? Copiad el texto y enviadlo a bodaismaelerika@gmail.com.</span></p>
+    <textarea id="fbtxt" readonly></textarea>
+    <p style="margin-top:1rem"><button class="btn ghost" type="button" id="copy">Copiar respuesta</button></p>
+  </div>
+</section>
+
+<footer>Ismael y Erika<br>1 de mayo de 2027</footer>
+
+<script>
+/* Cuenta atrás: 1 mayo 2027, 14:00 (hora de España) */
+(function(){
+  var target=new Date("2027-05-01T14:00:00+02:00").getTime();
+  var $=function(i){return document.getElementById(i)};
+  function tick(){
+    var diff=target-Date.now();
+    if(diff<=0){$("cd").hidden=true;$("cdmsg").hidden=false;return}
+    var s=Math.floor(diff/1000);
+    $("d").textContent=Math.floor(s/86400);
+    $("h").textContent=Math.floor(s%86400/3600);
+    $("m").textContent=Math.floor(s%3600/60);
+    $("s").textContent=s%60;
+  }
+  tick();setInterval(tick,1000);
+})();
+
+/* Invitado personalizado: el enlace termina en #nombre-del-invitado */
+var INVITADOS={"nestor-alazne-iraia-unax-y-nahia":{"n":"Néstor, Alazne, Iraia, Unax y Nahia","p":true},"nestor-y-alazne":{"n":"Néstor, Alazne, Iraia, Unax y Nahia","p":true},"ama":{"n":"Ama","p":false},"joana-y-abdel":{"n":"Joana y Abdel","p":true},"ekine-e-ibai":{"n":"Ekiñe e Ibai","p":true},"saioa-boris-y-lur":{"n":"Saioa y Boris","p":true},"saioa-y-boris":{"n":"Saioa y Boris","p":true},"saioa-inigo-y-benat":{"n":"Saioa e Iñigo","p":true},"saioa-e-inigo":{"n":"Saioa e Iñigo","p":true},"jaione-e-iker":{"n":"Jaione e Iker","p":true},"leire-salam-sama-cloe-y-luke":{"n":"Leire y Salam","p":true},"leire-y-salam":{"n":"Leire y Salam","p":true},"silvia-marcos-y-diego":{"n":"Silvia y Lartaun","p":true},"silvia-y-marcos":{"n":"Silvia y Lartaun","p":true},"silvia-y-lartaun":{"n":"Silvia y Lartaun","p":true},"lucia-eder-y-unax":{"n":"Lucía y Eder","p":true},"lucia-y-eder":{"n":"Lucía y Eder","p":true},"ruben-natalia-alize-y-nahia":{"n":"Rubén y Natalia","p":true},"ruben-y-natalia":{"n":"Rubén y Natalia","p":true},"mikel-y-nerea":{"n":"Mikel y Nerea","p":true},"gloria-y-jose":{"n":"Gloria y José","p":true},"rafael-e-isabel":{"n":"Rafael e Isabel","p":true},"miguel-angel-y-ana":{"n":"Miguel Ángel y Ana","p":true},"consu":{"n":"Consu","p":false},"jose":{"n":"José","p":false},"bea-y-javi":{"n":"Bea y Javi","p":true},"diana-y-raul":{"n":"Diana y Raúl","p":true},"belen-y-david":{"n":"Belén y David","p":true},"naiara-y-sergio":{"n":"Naiara y Sergio","p":true},"amparo":{"n":"Amparo","p":false},"papa-y-mama":{"n":"Papá y Mamá","p":true},"alberto-irene-y-vera":{"n":"Alberto, Irene y Vera","p":true},"alberto-e-irene":{"n":"Alberto, Irene y Vera","p":true},"joseba-y-sandra":{"n":"Joseba y Sandra","p":true},"yaiza":{"n":"Yaiza","p":false},"maria":{"n":"María","p":false},"cris-y-hugo":{"n":"Cris y Hugo","p":true},"dani-y-natalia":{"n":"Dani y Natalia","p":true},"oscar-y-gabriela":{"n":"Óscar y Gabriela","p":true},"miguel-angel-y-loli":{"n":"Miguel Ángel y Loli","p":true},"guillermo-y-lourdes":{"n":"Guillermo y Lourdes","p":true},"agustin-berta-y-elsa":{"n":"Agustín, Berta y Elsa","p":true},"susi-y-mercedes":{"n":"Susi y Mercedes","p":true},"claudia-e-ismael":{"n":"Claudia e Ismael","p":true},"chema":{"n":"Chema","p":false},"teo-y-paula":{"n":"Teo y Paula","p":true},"abuelo":{"n":"Abuelo","p":false},"juan":{"n":"Juan","p":false},"dolores-martin-carla-y-rodrigo":{"n":"Dolores, Martín, Carla y Rodrigo","p":true},"fede":{"n":"Fede","p":false},"alberto":{"n":"Alberto","p":false},"fernando-y-carlota":{"n":"Fernando y Carlota","p":true},"pedro-y-marta":{"n":"Pedro y Marta","p":true},"jorge-nerea-y-guillermo":{"n":"Jorge y Nerea","p":true},"jorge-y-nerea":{"n":"Jorge y Nerea","p":true},"ruben-y-marina":{"n":"Rubén y Marina","p":true},"diego":{"n":"Diego","p":false},"ricardo-y-pareja":{"n":"Ricardo y pareja","p":true},"miki-y-pareja":{"n":"Miki y pareja","p":true},"inaki-blanca-y-bebe":{"n":"Iñaki y Blanca","p":true},"inaki-y-blanca":{"n":"Iñaki y Blanca","p":true}};
+(function(){
+  function fromSlug(s){
+    var low={y:1,e:1,de:1,del:1,la:1,las:1,los:1};
+    return s.split("-").filter(Boolean).map(function(w,i){return i&&low[w]?w:w.charAt(0).toUpperCase()+w.slice(1)}).join(" ");
+  }
+  function apply(){
+    var s=decodeURIComponent((location.hash||"").slice(1)).toLowerCase();
+    var hola=document.getElementById("hola");
+    if(!s||!/^[a-z0-9-]+$/.test(s)||document.getElementById(s)){hola.hidden=true;document.body.classList.remove("pl");return}
+    var g=INVITADOS[s]||{n:fromSlug(s)};
+    var plural=g.p!=null?g.p:/( y | e |familia|,)/i.test(" "+g.n+" ");
+    document.getElementById("holaNombre").textContent=g.n;
+    hola.hidden=false;
+    document.getElementById("lead").textContent=plural?"y queremos que lo celebréis con nosotros":"y queremos que lo celebres con nosotros";
+    var nm=document.getElementById("nombre");
+    if(nm&&!nm.value)nm.value=g.n;
+    document.body.classList.toggle("pl",!!plural);window.__invitado=s;
+  }
+  apply();
+  window.addEventListener("hashchange",apply);
+})();
+
+/* RSVP */
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var PL=function(){return document.body.classList.contains("pl")};
+  var f=$("f");
+  function asiste(){var c=f.querySelector("input[name=asiste]:checked");return c?c.value:""}
+  f.addEventListener("change",function(){$("extra").style.display=asiste()==="si"?"grid":"none"});
+
+
+  function summary(r){
+    return "Boda de Ismael y Erika (1/5/2027)\nNombre: "+r.nombre+"\nAsiste: "+(r.asiste==="si"?"Sí":"No")+
+      (r.asiste==="si"?"\nPersonas: "+r.personas+"\nAlergias: "+(r.alergias||"Ninguna")+"\nAutobús: "+(r.bus==="si"?"Sí":"No")+"\nBebida barra libre: "+(r.bebida||"-")+"\nCanción: "+(r.cancion||"-"):"")+
+      "\nMensaje: "+(r.mensaje||"-");
+  }
+  function showFallback(r){
+    f.style.display="none";$("fallback").style.display="block";$("fbtxt").value=summary(r);
+    $("mailto").href="mailto:bodaismaelerika@gmail.com?subject="+encodeURIComponent("Respuesta boda: "+r.nombre)+"&body="+encodeURIComponent(summary(r));
+  }
+  $("copy").onclick=function(){
+    var t=$("fbtxt");t.select();
+    try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand("copy")}
+    this.textContent="Copiado";
+  };
+
+  f.addEventListener("submit",async function(e){
+    e.preventDefault();
+    var nombre=$("nombre").value.trim();
+    var busSel=f.querySelector("input[name=bus]:checked");
+    var msg="",foco=null;
+    if(!nombre){msg=PL()?"Escribid vuestros nombres para poder enviar la respuesta.":"Escribe tu nombre para poder enviar la respuesta.";foco=$("nombre")}
+    else if(!asiste()){msg=PL()?"Elegid si asistiréis a la boda.":"Elige si asistirás a la boda.";foco=f.querySelector("input[name=asiste]")}
+    else if(asiste()==="si"&&!busSel){msg=PL()?"Elegid si necesitaréis autobús.":"Elige si necesitarás autobús.";foco=f.querySelector("input[name=bus]")}
+    $("err").textContent=msg;$("err").hidden=!msg;
+    if(foco){foco.focus();return}
+    var r={nombre:nombre,asiste:asiste(),personas:Math.max(1,parseInt($("n").value,10)||1),
+      alergias:$("menu").value.trim(),bus:busSel?busSel.value:"",bebida:$("bebida").value.trim(),cancion:$("cancion").value.trim(),mensaje:$("msg").value.trim(),
+      fecha:new Date().toISOString(),invitado:window.__invitado||""};
+    $("send").disabled=true;$("send").textContent="Enviando…";
+    var ok=false,t=null;
+    try{
+      var ctl=new AbortController();t=setTimeout(function(){ctl.abort()},20000);
+      await fetch("https://script.google.com/macros/s/AKfycbwPxl4Yf8-HMbn5GOS9sePcKGdkyFHi6FXuWJ4A2unYXH7fzsjZgGq3n7-nwNzgJkYk6Q/exec",{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(r),signal:ctl.signal});
+      ok=true;
+    }catch(err){ok=false}
+    clearTimeout(t);
+    if(ok){
+      f.style.display="none";$("thanks").style.display="block";
+      $("thanksTxt").textContent=r.asiste==="si"?(PL()?"Nos hace mucha ilusión que vengáis. ¡Hasta el 1 de mayo!":"Nos hace mucha ilusión que vengas. ¡Hasta el 1 de mayo!"):(PL()?"Sentimos que no podáis venir. Gracias por avisarnos, ¡os llevamos en el corazón!":"Sentimos que no puedas venir. Gracias por avisarnos, ¡te llevamos en el corazón!");
+    }else{
+      $("send").disabled=false;$("send").textContent="Enviar respuesta a los novios";
+      showFallback(r);
+    }
+  });
+})();
+</script>
+</body>
+</html>
